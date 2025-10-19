@@ -1,0 +1,216 @@
+.services-section {
+  padding: 100px 20px;
+  background: #050505;
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+}
+
+.services-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.services-inner h2 {
+  font-size: clamp(2.5rem, 5vw, 3.5rem);
+  font-weight: 700;
+  margin-bottom: 80px;
+  background: linear-gradient(45deg, #fff, #aaa, #fff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 3s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.services-cube-container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.cube-scene {
+  width: 400px;
+  height: 320px;
+  perspective: 1800px;
+  margin: 0 auto;
+}
+
+.cube {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+}
+
+/* Prevent overlap between cube faces */
+.cube-face {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  transform-origin: center;
+}
+
+.cube-face-0 { transform: rotateY(0deg) translateZ(300px); }
+.cube-face-1 { transform: rotateY(72deg) translateZ(300px); }
+.cube-face-2 { transform: rotateY(144deg) translateZ(300px); }
+.cube-face-3 { transform: rotateY(216deg) translateZ(300px); }
+.cube-face-4 { transform: rotateY(288deg) translateZ(300px); }
+
+.flip-card {
+  width: 100%;
+  height: 100%;
+  perspective: 1000px;
+  cursor: pointer;
+  pointer-events: none;
+}
+
+.flip-card.active-face {
+  pointer-events: auto;
+}
+
+.flip-card-inner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.8s cubic-bezier(0.645, 0.045, 0.355, 1);
+}
+
+.flip-card.flipped .flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-card-front,
+.flip-card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  overflow: hidden;
+  border-radius: 1rem;
+}
+
+.flip-card-front img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.85);
+  transition: filter 0.4s ease;
+}
+
+.flip-card.active-face:hover img {
+  filter: brightness(1);
+}
+
+.service-title-overlay {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+  padding: 1rem;
+}
+
+.service-title-overlay h3 {
+  font-size: 1.4rem;
+  margin: 0;
+}
+
+.hint {
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+
+.flip-card-back {
+  background: #1a1a1a;
+  transform: rotateY(180deg);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 1.5rem;
+  box-sizing: border-box;
+  overflow-y: auto;
+}
+
+.flip-card-back h3 {
+  font-size: 1.4rem;
+  margin-bottom: 0.8rem;
+}
+
+.flip-card-back p {
+  font-size: 0.9rem;
+  color: #ccc;
+  margin-bottom: 1rem;
+}
+
+.flip-card-back ul {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1rem 0;
+}
+
+.flip-card-back ul li {
+  color: #aaa;
+  margin: 0.3rem 0;
+  font-size: 0.9rem;
+}
+
+.cta-button {
+  background: #fff;
+  color: #000;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 2rem;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.cta-button:hover {
+  background: #e5e5e5;
+}
+
+.interaction-guide {
+  margin-top: 1.5rem;
+  color: rgba(255,255,255,0.7);
+  font-size: 0.9rem;
+}
+
+/* --- MOBILE RESPONSIVENESS --- */
+@media (max-width: 768px) {
+  .cube-scene {
+    width: 300px;
+    height: 250px;
+  }
+
+  .cube-face-0 { transform: rotateY(0deg) translateZ(200px); }
+  .cube-face-1 { transform: rotateY(72deg) translateZ(200px); }
+  .cube-face-2 { transform: rotateY(144deg) translateZ(200px); }
+  .cube-face-3 { transform: rotateY(216deg) translateZ(200px); }
+  .cube-face-4 { transform: rotateY(288deg) translateZ(200px); }
+
+  .flip-card-back {
+    padding: 1rem;
+    font-size: 0.8rem;
+    overflow-y: auto;
+  }
+
+  .flip-card-back h3 {
+    font-size: 1rem;
+  }
+
+  .flip-card-back p,
+  .flip-card-back ul li {
+    font-size: 0.75rem;
+  }
+
+  .cta-button {
+    padding: 0.4rem 1rem;
+    font-size: 0.8rem;
+  }
+}
